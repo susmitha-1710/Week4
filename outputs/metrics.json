@@ -1,0 +1,36 @@
+{
+  "split": {
+    "train": 106,
+    "development": 36,
+    "test": 36
+  },
+  "depth_cv_macro_f1": {
+    "1": 0.5030856180856181,
+    "3": 0.9415177415177416,
+    "5": 0.9708725261666439
+  },
+  "best_params": {
+    "max_depth": 4,
+    "min_samples_leaf": 1
+  },
+  "best_cv_macro_f1": 0.9708725261666439,
+  "test_macro_f1": 0.9751724137931035,
+  "test_confusion_matrix": [
+    [
+      12,
+      0,
+      0
+    ],
+    [
+      1,
+      14,
+      0
+    ],
+    [
+      0,
+      0,
+      9
+    ]
+  ],
+  "test_accuracy": 0.9722222222222222
+}
