@@ -1,0 +1,52 @@
+DECISION TREE EVALUATION — WINE DATASET
+Dataset: sklearn load_wine | rows=178 | features=13
+Split: stratified 60% train / 20% development / 20% test; random_state=42
+Partition sizes: train=106, development=36, test=36
+Class names: [np.str_('class_0'), np.str_('class_1'), np.str_('class_2')]
+
+1) DEPTH COMPARISON (5-fold stratified CV on training partition)
+depth=1: fold macro-F1=[0.5259, 0.5139, 0.4889, 0.4889, 0.4978], mean=0.5031
+depth=3: fold macro-F1=[1.0, 0.8963, 0.9521, 0.907, 0.9521], mean=0.9415
+depth=5: fold macro-F1=[1.0, 1.0, 0.9521, 0.9501, 0.9521], mean=0.9709
+
+2) SHALLOW VS UNRESTRICTED TREE
+shallow depth=1: train macro-F1=0.5163, development macro-F1=0.5095
+unrestricted: train macro-F1=1.0000, development macro-F1=0.9740
+
+3) DEPTH / MINIMUM-LEAF GRID (5-fold stratified CV on training partition)
+Best parameters: {'max_depth': 4, 'min_samples_leaf': 1}
+Best training-CV macro-F1: 0.9709
+Selected model development macro-F1: 0.9740
+
+4) FINAL HELD-OUT TEST RESULTS
+Confusion matrix (rows=actual, columns=predicted; order=class 0, 1, 2):
+[[12  0  0]
+ [ 1 14  0]
+ [ 0  0  9]]
+Accuracy: 0.9722
+Macro F1: 0.9752
+Per-class precision / recall / F1 / support:
+              precision    recall  f1-score   support
+
+     class_0     0.9231    1.0000    0.9600        12
+     class_1     1.0000    0.9333    0.9655        15
+     class_2     1.0000    1.0000    1.0000         9
+
+    accuracy                         0.9722        36
+   macro avg     0.9744    0.9778    0.9752        36
+weighted avg     0.9744    0.9722    0.9723        36
+
+5) EXAMPLE CLASS ERROR
+Test example at held-out index 4: actual=class_1, predicted=class_0. A decision tree makes threshold-based feature splits; overlapping chemical measurements can place a sample on the same path as another class. This is a model error, not proof that the true label is wrong.
+
+6) SEPARATE REGRESSION METRICS (synthetic numeric example)
+Actual: [3.0, 5.0, 7.0, 9.0, 11.0]
+Predicted: [2.5, 5.5, 6.0, 10.0, 10.0]
+MAE: 0.8000
+RMSE: 0.8367
+R2: 0.9125
+
+OBSERVATIONS
+- A very shallow tree can underfit; an unrestricted tree can memorize training examples.
+- Macro F1 gives each class equal weight, which is useful when class counts differ.
+- The test partition is held back for a final unbiased estimate; tuning against it would leak test information.
